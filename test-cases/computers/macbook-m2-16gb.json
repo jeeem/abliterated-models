@@ -1,0 +1,16 @@
+{
+  "id": "macbook-m2-16gb",
+  "label": "MacBook Pro M2 16 GB (29 GB free disk)",
+  "os": "macos",
+  "arch": "arm64",
+  "totalRamBytes": 16000000000,
+  "freeDiskBytes": 29000000000,
+  "explicitUsableMemoryBytes": 10700000000,
+  "gpu": {
+    "vendor": "apple",
+    "name": "Apple M2",
+    "vramBytes": 16000000000,
+    "unifiedMemory": true
+  },
+  "notes": "Reference 16 GB Apple Silicon laptop with 10.7 GB usable unified memory."
+}

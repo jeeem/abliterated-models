@@ -1,0 +1,14 @@
+{
+  "computerId": "macbook-m3-max-36gb",
+  "targetContext": 32768,
+  "expectedBestModelId": "huihui-qwen3.5-9b-abliterated-q4-k-m",
+  "expectedRatings": {
+    "huihui-qwen3.5-9b-abliterated-q4-k-m": "works-for-coding",
+    "lukey03-qwen3.5-9b-abliterated-q4-k-m": "works-for-coding",
+    "mradermacher-qwen3.5-9b-abliterated-q4-k-m": "works-for-coding",
+    "heretic-v2-qwen3.5-9b-q4-k-m": "works-for-coding",
+    "hauhaucs-qwen3.5-9b-uncensored-q4-k-m": "works-for-coding",
+    "unsloth-qwen3.5-9b-q4-k-m": "works-for-coding",
+    "huihui-qwen3.5-4b-abliterated-q4-k-m": "works-for-coding"
+  }
+}

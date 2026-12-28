@@ -1,0 +1,14 @@
+{
+  "id": "linux-rtx-3060-12gb",
+  "label": "Linux Desktop 32 GB RAM + RTX 3060 12 GB",
+  "os": "linux",
+  "arch": "x64",
+  "totalRamBytes": 32000000000,
+  "freeDiskBytes": 200000000000,
+  "gpu": {
+    "vendor": "nvidia",
+    "name": "NVIDIA GeForce RTX 3060",
+    "vramBytes": 12000000000,
+    "unifiedMemory": false
+  }
+}

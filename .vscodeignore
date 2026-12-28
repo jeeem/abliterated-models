@@ -1,0 +1,15 @@
+.vscode/**
+.github/**
+src/**
+tests/**
+test-cases/**
+scripts/**
+docs/feature-ideas-*.md
+docs/launch-metadata.md
+CONTRIBUTING.md
+tsconfig.json
+package-lock.json
+node_modules/**
+**/*.map
+*.vsix
+out/tests/**

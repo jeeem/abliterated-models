@@ -1,0 +1,14 @@
+{
+  "id": "windows-rtx-4070-12gb",
+  "label": "Windows Desktop 32 GB RAM + RTX 4070 12 GB",
+  "os": "windows",
+  "arch": "x64",
+  "totalRamBytes": 32000000000,
+  "freeDiskBytes": 150000000000,
+  "gpu": {
+    "vendor": "nvidia",
+    "name": "NVIDIA GeForce RTX 4070",
+    "vramBytes": 12000000000,
+    "unifiedMemory": false
+  }
+}

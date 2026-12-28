@@ -1,0 +1,14 @@
+{
+  "id": "linux-intel-laptop-8gb",
+  "label": "Linux Laptop 8 GB RAM (Intel integrated, 30 GB free disk)",
+  "os": "linux",
+  "arch": "x64",
+  "totalRamBytes": 8000000000,
+  "freeDiskBytes": 30000000000,
+  "gpu": {
+    "vendor": "intel",
+    "name": "Intel Iris Xe Graphics",
+    "vramBytes": null,
+    "unifiedMemory": false
+  }
+}

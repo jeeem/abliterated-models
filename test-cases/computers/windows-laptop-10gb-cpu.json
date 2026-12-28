@@ -1,0 +1,14 @@
+{
+  "id": "windows-laptop-10gb-cpu",
+  "label": "Windows Laptop 10 GB RAM (CPU only, chat-only for 9B)",
+  "os": "windows",
+  "arch": "x64",
+  "totalRamBytes": 10000000000,
+  "freeDiskBytes": 50000000000,
+  "gpu": {
+    "vendor": "none",
+    "name": "Integrated graphics",
+    "vramBytes": null,
+    "unifiedMemory": false
+  }
+}

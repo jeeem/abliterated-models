@@ -1,0 +1,14 @@
+{
+  "id": "linux-cpu-16gb",
+  "label": "Linux Workstation 16 GB RAM (CPU only)",
+  "os": "linux",
+  "arch": "x64",
+  "totalRamBytes": 16000000000,
+  "freeDiskBytes": 100000000000,
+  "gpu": {
+    "vendor": "none",
+    "name": "No dedicated GPU",
+    "vramBytes": null,
+    "unifiedMemory": false
+  }
+}

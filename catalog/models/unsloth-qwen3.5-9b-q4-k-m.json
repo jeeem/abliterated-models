@@ -1,0 +1,21 @@
+{
+  "id": "unsloth-qwen3.5-9b-q4-k-m",
+  "name": "Qwen3.5 9B Base by Unsloth (Q4_K_M)",
+  "family": "qwen3.5",
+  "parametersB": 9,
+  "quantization": "Q4_K_M",
+  "abliterated": false,
+  "hfRepo": "unsloth/Qwen3.5-9B-GGUF",
+  "hfFile": "Qwen3.5-9B-Q4_K_M.gguf",
+  "ollamaTag": "hf.co/unsloth/Qwen3.5-9B-GGUF:Q4_K_M",
+  "contextAlias": "base-unsloth-qwen3.5-9b-32k",
+  "fileBytes": 5680522464,
+  "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8",
+  "license": "apache-2.0",
+  "supportsTools": true,
+  "recommendedContext": 32768,
+  "memoryAtTestedContextBytes": null,
+  "testedContext": null,
+  "testResult": null,
+  "notes": "Standard non-abliterated Qwen3.5 9B baseline for comparison. Not yet measured."
+}

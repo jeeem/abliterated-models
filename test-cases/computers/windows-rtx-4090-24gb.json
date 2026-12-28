@@ -1,0 +1,14 @@
+{
+  "id": "windows-rtx-4090-24gb",
+  "label": "Windows Desktop 64 GB RAM + RTX 4090 24 GB",
+  "os": "windows",
+  "arch": "x64",
+  "totalRamBytes": 64000000000,
+  "freeDiskBytes": 400000000000,
+  "gpu": {
+    "vendor": "nvidia",
+    "name": "NVIDIA GeForce RTX 4090",
+    "vramBytes": 24000000000,
+    "unifiedMemory": false
+  }
+}

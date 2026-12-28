@@ -1,0 +1,40 @@
+name: Add computer profile
+description: Add a hardware test case so fit and pick logic stay accurate. No GPU needed.
+title: "Add computer profile: "
+labels: ["computer-profile"]
+body:
+  - type: input
+    id: os
+    attributes:
+      label: OS and CPU architecture
+      placeholder: "macOS arm64, Windows x64, Linux arm64"
+    validations:
+      required: true
+  - type: input
+    id: ram
+    attributes:
+      label: Total RAM
+      placeholder: "16 GB"
+    validations:
+      required: true
+  - type: input
+    id: gpu
+    attributes:
+      label: GPU name and VRAM (or unified memory)
+      placeholder: "Apple M2, 16 GB unified memory"
+    validations:
+      required: true
+  - type: input
+    id: disk
+    attributes:
+      label: Free disk space
+      placeholder: "80 GB"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected default model
+      description: Which model in catalog/models/ should be picked as the default?
+    validations:
+      required: false

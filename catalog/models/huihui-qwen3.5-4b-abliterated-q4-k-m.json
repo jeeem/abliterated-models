@@ -1,0 +1,21 @@
+{
+  "id": "huihui-qwen3.5-4b-abliterated-q4-k-m",
+  "name": "Huihui Qwen3.5 4B Abliterated (Q4_K_M)",
+  "family": "qwen3.5",
+  "parametersB": 4,
+  "quantization": "Q4_K_M",
+  "abliterated": true,
+  "hfRepo": "mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF",
+  "hfFile": "Huihui-Qwen3.5-4B-abliterated.Q4_K_M.gguf",
+  "ollamaTag": "hf.co/mradermacher/Huihui-Qwen3.5-4B-abliterated-GGUF:Q4_K_M",
+  "contextAlias": "abliterated-huihui-qwen3.5-4b-32k",
+  "fileBytes": 2707514688,
+  "sha256": "423f10b6ec2d99c3378143d7cd3b80eb4887b3ed92103103ac59173b404f4f7c",
+  "license": "apache-2.0",
+  "supportsTools": true,
+  "recommendedContext": 32768,
+  "memoryAtTestedContextBytes": null,
+  "testedContext": null,
+  "testResult": null,
+  "notes": "Smaller 4B abliterated option for 8 GB laptops. Memory and coding tasks not yet measured."
+}

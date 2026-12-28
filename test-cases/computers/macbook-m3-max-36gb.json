@@ -1,0 +1,14 @@
+{
+  "id": "macbook-m3-max-36gb",
+  "label": "MacBook Pro M3 Max 36 GB (250 GB free disk)",
+  "os": "macos",
+  "arch": "arm64",
+  "totalRamBytes": 36000000000,
+  "freeDiskBytes": 250000000000,
+  "gpu": {
+    "vendor": "apple",
+    "name": "Apple M3 Max",
+    "vramBytes": 36000000000,
+    "unifiedMemory": true
+  }
+}

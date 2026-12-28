@@ -1,0 +1,14 @@
+{
+  "id": "macbook-m1-8gb",
+  "label": "MacBook Air M1 8 GB (40 GB free disk)",
+  "os": "macos",
+  "arch": "arm64",
+  "totalRamBytes": 8000000000,
+  "freeDiskBytes": 40000000000,
+  "gpu": {
+    "vendor": "apple",
+    "name": "Apple M1",
+    "vramBytes": 8000000000,
+    "unifiedMemory": true
+  }
+}

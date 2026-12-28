@@ -1,0 +1,14 @@
+{
+  "id": "linux-amd-rx7900-24gb",
+  "label": "Linux Workstation 32 GB RAM + AMD RX 7900 XTX 24 GB",
+  "os": "linux",
+  "arch": "x64",
+  "totalRamBytes": 32000000000,
+  "freeDiskBytes": 300000000000,
+  "gpu": {
+    "vendor": "amd",
+    "name": "AMD Radeon RX 7900 XTX",
+    "vramBytes": 24000000000,
+    "unifiedMemory": false
+  }
+}

@@ -1,0 +1,55 @@
+name: Add model to catalog
+description: Propose a GGUF model for catalog/models/. No GPU needed.
+title: "Add model: "
+labels: ["model-catalog"]
+body:
+  - type: input
+    id: repo
+    attributes:
+      label: Hugging Face repo
+      placeholder: "owner/model-GGUF"
+    validations:
+      required: true
+  - type: input
+    id: file
+    attributes:
+      label: Exact GGUF file
+      placeholder: "model.Q4_K_M.gguf"
+    validations:
+      required: true
+  - type: input
+    id: bytes
+    attributes:
+      label: Exact byte size
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: SHA-256 hash
+      description: Lowercase 64-character hash.
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      placeholder: "apache-2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: abliterated
+    attributes:
+      label: Abliterated
+      options:
+        - "yes"
+        - "no"
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Measurements (optional)
+      description: If you tested it in Ollama at 32K context, paste the /api/ps size and tool-call check results. Otherwise leave blank.
+    validations:
+      required: false

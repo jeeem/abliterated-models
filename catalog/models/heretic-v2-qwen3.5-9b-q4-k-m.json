@@ -1,0 +1,21 @@
+{
+  "id": "heretic-v2-qwen3.5-9b-q4-k-m",
+  "name": "Qwen3.5 9B Heretic v2 (Q4_K_M)",
+  "family": "qwen3.5",
+  "parametersB": 9,
+  "quantization": "Q4_K_M",
+  "abliterated": true,
+  "hfRepo": "mradermacher/Qwen3.5-9B-heretic-v2-GGUF",
+  "hfFile": "Qwen3.5-9B-heretic-v2.Q4_K_M.gguf",
+  "ollamaTag": "hf.co/mradermacher/Qwen3.5-9B-heretic-v2-GGUF:Q4_K_M",
+  "contextAlias": "abliterated-heretic-v2-qwen3.5-9b-32k",
+  "fileBytes": 5629109696,
+  "sha256": "92c996eaa58f14d0fa01a2558369c29d0388d2d1ed7f84150148ff5227afe59c",
+  "license": "apache-2.0",
+  "supportsTools": true,
+  "recommendedContext": 32768,
+  "memoryAtTestedContextBytes": null,
+  "testedContext": null,
+  "testResult": null,
+  "notes": "Heretic v2 abliterated Qwen3.5 9B Q4_K_M. Memory and coding tasks not yet measured."
+}

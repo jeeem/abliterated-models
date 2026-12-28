@@ -1,0 +1,14 @@
+{
+  "id": "linux-low-disk-9gb",
+  "label": "Linux Laptop 32 GB RAM with only 9 GB free disk",
+  "os": "linux",
+  "arch": "x64",
+  "totalRamBytes": 32000000000,
+  "freeDiskBytes": 9000000000,
+  "gpu": {
+    "vendor": "none",
+    "name": "No dedicated GPU",
+    "vramBytes": null,
+    "unifiedMemory": false
+  }
+}

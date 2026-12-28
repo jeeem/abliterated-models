@@ -1,0 +1,14 @@
+{
+  "computerId": "windows-laptop-10gb-cpu",
+  "targetContext": 32768,
+  "expectedBestModelId": "huihui-qwen3.5-4b-abliterated-q4-k-m",
+  "expectedRatings": {
+    "huihui-qwen3.5-9b-abliterated-q4-k-m": "chat-only",
+    "lukey03-qwen3.5-9b-abliterated-q4-k-m": "chat-only",
+    "mradermacher-qwen3.5-9b-abliterated-q4-k-m": "chat-only",
+    "heretic-v2-qwen3.5-9b-q4-k-m": "chat-only",
+    "hauhaucs-qwen3.5-9b-uncensored-q4-k-m": "chat-only",
+    "unsloth-qwen3.5-9b-q4-k-m": "chat-only",
+    "huihui-qwen3.5-4b-abliterated-q4-k-m": "works-for-coding"
+  }
+}

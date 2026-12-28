@@ -1,0 +1,235 @@
+{
+  "name": "abliterated-models",
+  "displayName": "Abliterated Models for VS Code",
+  "description": "1-click local abliterated coding models and zero-login codebase chat in VS Code with Ollama. Auto-fit to your RAM and GPU, 32K context. Works with or without GitHub Copilot.",
+  "version": "0.8.3",
+  "publisher": "jeeem",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jeeem/abliterated-models.git"
+  },
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "abliterated",
+    "uncensored",
+    "heretic",
+    "ollama",
+    "local ai",
+    "local llm",
+    "qwen",
+    "codebase chat",
+    "coding assistant",
+    "offline",
+    "no copilot",
+    "privacy",
+    "gguf",
+    "apple silicon",
+    "ai chat",
+    "agent",
+    "local coding",
+    "32k context",
+    "open weights",
+    "vscode ai"
+  ],
+  "galleryBanner": {
+    "color": "#11161f",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/jeeem/abliterated-models#readme",
+  "bugs": {
+    "url": "https://github.com/jeeem/abliterated-models/issues"
+  },
+  "qna": "marketplace",
+  "icon": "media/icon.png",
+  "activationEvents": [],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "abliteratedModels",
+          "title": "Abliterated Models",
+          "icon": "media/sidebar.svg"
+        }
+      ]
+    },
+    "views": {
+      "abliteratedModels": [
+        {
+          "type": "webview",
+          "id": "abliteratedModels.panel",
+          "name": "Models"
+        }
+      ]
+    },
+    "walkthroughs": [
+      {
+        "id": "abliteratedModels.getStarted",
+        "title": "Set up local abliterated coding models",
+        "description": "Pick, install, configure context, and verify a local coding model in VS Code.",
+        "steps": [
+          {
+            "id": "checkHardware",
+            "title": "Open the Abliterated Models sidebar",
+            "description": "See the top abliterated model that fits your computer's memory and free disk space.",
+            "completionEvents": [
+              "onView:abliteratedModels.panel"
+            ]
+          },
+          {
+            "id": "oneClickSetup",
+            "title": "Run 1-Click Install & Set Up",
+            "description": "Download the model, configure 32K context, auto-patch the late system message template bug, and verify tool calls.",
+            "completionEvents": [
+              "onCommand:abliteratedModels.quickSetup"
+            ]
+          },
+          {
+            "id": "openChat",
+            "title": "Start coding in Abliterated Chat",
+            "description": "Click **Open Chat** to open the built-in Abliterated Chat. It runs locally with Ollama and needs no GitHub or Copilot login. If you already use VS Code Chat with Copilot, the 32K Ollama model copy also shows up in its model picker when the Ollama extension is installed.",
+            "completionEvents": [
+              "onCommand:abliteratedModels.openChat"
+            ]
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "abliteratedModels.quickSetup",
+        "title": "Abliterated Models: 1-Click Quick Setup"
+      },
+      {
+        "command": "abliteratedModels.refresh",
+        "title": "Abliterated Models: Refresh Hardware and Models"
+      },
+      {
+        "command": "abliteratedModels.switchModel",
+        "title": "Abliterated Models: Switch Active Model"
+      },
+      {
+        "command": "abliteratedModels.checkActiveModel",
+        "title": "Abliterated Models: Check Active Model"
+      },
+      {
+        "command": "abliteratedModels.checkInstalledModel",
+        "title": "Abliterated Models: Test Any Installed Model"
+      },
+      {
+        "command": "abliteratedModels.copySetupReport",
+        "title": "Abliterated Models: Copy Setup Report"
+      },
+      {
+        "command": "abliteratedModels.openChat",
+        "title": "Abliterated Models: Open Local Codebase Chat"
+      },
+      {
+        "command": "abliteratedModels.openVscodeChat",
+        "title": "Abliterated Models: Open VS Code Built-in Chat"
+      },
+      {
+        "command": "abliteratedModels.warmUpActiveModel",
+        "title": "Abliterated Models: Switch & Warm Up Active Model"
+      },
+      {
+        "command": "abliteratedModels.exportComputerProfile",
+        "title": "Abliterated Models: Export Anonymized Computer Profile JSON"
+      },
+      {
+        "command": "abliteratedModels.copyModelfile",
+        "title": "Abliterated Models: Copy Reproducible Modelfile"
+      },
+      {
+        "command": "abliteratedModels.copySetupScript",
+        "title": "Abliterated Models: Copy Offline Setup Script"
+      },
+      {
+        "command": "abliteratedModels.copyOllamaEnv",
+        "title": "Abliterated Models: Copy Tuned Ollama Environment Variables"
+      },
+      {
+        "command": "abliteratedModels.copyAirgapManifest",
+        "title": "Abliterated Models: Copy Air-Gapped Transfer Manifest"
+      },
+      {
+        "command": "abliteratedModels.routeCodingTask",
+        "title": "Abliterated Models: Recommend Best Installed Model for Task"
+      }
+    ],
+    "configuration": {
+      "title": "Abliterated Models",
+      "properties": {
+        "abliteratedModels.ollamaBaseUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:11434",
+          "description": "Base URL of your local Ollama server."
+        },
+        "abliteratedModels.defaultContextTokens": {
+          "type": "number",
+          "enum": [
+            8192,
+            16384,
+            32768
+          ],
+          "default": 32768,
+          "description": "Default coding context window (num_ctx) for configured model copies."
+        },
+        "abliteratedModels.preferFastMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Turn thinking off during tool-call checks for faster CPU/laptop responses."
+        },
+        "abliteratedModels.showStatusBarItem": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the active local model switcher in the VS Code status bar."
+        },
+        "abliteratedModels.showAdvancedTools": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show diagnostics, memory monitor, hardware simulator, and export tools in the sidebar. All tools remain available in the Command Palette."
+        },
+        "abliteratedModels.chat.includeActiveFile": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically include the active editor file or selection in local codebase chat turns."
+        },
+        "abliteratedModels.chat.allowFileEdits": {
+          "type": "boolean",
+          "default": true,
+          "description": "Allow local codebase chat to edit and write files inside your open workspace folder."
+        },
+        "abliteratedModels.chat.enableThinking": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable extended thinking mode in local codebase chat (slower, more thorough reasoning)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "test": "npm run compile && node --test out/tests/*.test.js",
+    "check-models": "node scripts/check-models.mjs",
+    "check-docs": "node scripts/check-docs.mjs",
+    "verify": "npm run compile && npm test && npm run check-docs",
+    "package": "npx --yes @vscode/vsce package --allow-missing-repository",
+    "new-computer": "node scripts/new-computer.mjs",
+    "matrix": "node scripts/print-matrix.mjs",
+    "diff-picks": "node scripts/diff-picks.mjs",
+    "audit-catalog": "node scripts/audit-catalog.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.96.0",
+    "typescript": "^5.7.0"
+  }
+}

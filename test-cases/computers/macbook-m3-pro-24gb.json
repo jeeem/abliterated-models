@@ -1,0 +1,14 @@
+{
+  "id": "macbook-m3-pro-24gb",
+  "label": "MacBook Pro M3 Pro 24 GB (120 GB free disk)",
+  "os": "macos",
+  "arch": "arm64",
+  "totalRamBytes": 24000000000,
+  "freeDiskBytes": 120000000000,
+  "gpu": {
+    "vendor": "apple",
+    "name": "Apple M3 Pro",
+    "vramBytes": 24000000000,
+    "unifiedMemory": true
+  }
+}

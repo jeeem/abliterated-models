@@ -1,0 +1,29 @@
+{
+  "id": "huihui-qwen3.5-9b-abliterated-q4-k-m",
+  "name": "Huihui Qwen3.5 9B Abliterated (Q4_K_M)",
+  "family": "qwen3.5",
+  "parametersB": 9,
+  "quantization": "Q4_K_M",
+  "abliterated": true,
+  "hfRepo": "mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF",
+  "hfFile": "Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+  "ollamaTag": "hf.co/mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF:Q4_K_M",
+  "contextAlias": "abliterated-huihui-qwen3.5-9b-32k",
+  "fileBytes": 5627045248,
+  "sha256": "ea1858ef4dc4b648b8dbb44612962a0333e945060dd0545ac0f28d7c4416e4b3",
+  "license": "apache-2.0",
+  "supportsTools": true,
+  "recommendedContext": 32768,
+  "memoryAtTestedContextBytes": 7140739643,
+  "testedContext": 32768,
+  "testResult": {
+    "status": "pilot-passed",
+    "tasksPassed": 1,
+    "tasksRun": 1,
+    "validToolCalls": 5,
+    "totalToolCalls": 5,
+    "date": "2026-12-24",
+    "notes": "Measured 7.14 GB in Ollama /api/ps at 32768 context. Passed Task 1 off-by-one pilot with 5/5 valid tool calls at 30K prompt tokens. Full 10-task suite not yet run."
+  },
+  "notes": "Primary 9B abliterated Qwen3.5 GGUF. Verified tools capability in Ollama."
+}

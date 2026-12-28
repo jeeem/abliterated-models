@@ -1,0 +1,21 @@
+{
+  "id": "mradermacher-qwen3.5-9b-abliterated-q4-k-m",
+  "name": "Qwen3.5 9B Abliterated by mradermacher (Q4_K_M)",
+  "family": "qwen3.5",
+  "parametersB": 9,
+  "quantization": "Q4_K_M",
+  "abliterated": true,
+  "hfRepo": "mradermacher/Qwen3.5-9B-abliterated-GGUF",
+  "hfFile": "Qwen3.5-9B-abliterated.Q4_K_M.gguf",
+  "ollamaTag": "hf.co/mradermacher/Qwen3.5-9B-abliterated-GGUF:Q4_K_M",
+  "contextAlias": "abliterated-mradermacher-qwen3.5-9b-32k",
+  "fileBytes": 5627045216,
+  "sha256": "19fadda28b2f4bd939fb4590db978acf8f0d6da274ac7ea8f7f2cdc92f1470a4",
+  "license": "apache-2.0",
+  "supportsTools": true,
+  "recommendedContext": 32768,
+  "memoryAtTestedContextBytes": null,
+  "testedContext": null,
+  "testResult": null,
+  "notes": "Third abliterated Qwen3.5 9B option. Memory and coding tasks not yet measured."
+}

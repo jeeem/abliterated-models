@@ -1,0 +1,14 @@
+{
+  "id": "tiny-vm-4gb-ram",
+  "label": "Small Cloud VM 4 GB RAM (20 GB free disk)",
+  "os": "linux",
+  "arch": "x64",
+  "totalRamBytes": 4000000000,
+  "freeDiskBytes": 20000000000,
+  "gpu": {
+    "vendor": "none",
+    "name": "No dedicated GPU",
+    "vramBytes": null,
+    "unifiedMemory": false
+  }
+}

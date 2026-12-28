@@ -1,0 +1,21 @@
+{
+  "id": "lukey03-qwen3.5-9b-abliterated-q4-k-m",
+  "name": "Lukey03 Qwen3.5 9B Abliterated (Q4_K_M)",
+  "family": "qwen3.5",
+  "parametersB": 9,
+  "quantization": "Q4_K_M",
+  "abliterated": true,
+  "hfRepo": "lukey03/Qwen3.5-9B-abliterated-GGUF",
+  "hfFile": "Qwen3.5-9B-abliterated-Q4_K_M.gguf",
+  "ollamaTag": "hf.co/lukey03/Qwen3.5-9B-abliterated-GGUF:Q4_K_M",
+  "contextAlias": "abliterated-lukey03-qwen3.5-9b-32k",
+  "fileBytes": 5627044704,
+  "sha256": "dba64d0e5cce0739e27535ee0a6b75249eb8006ce8b2d6c060e20750035c4695",
+  "license": "apache-2.0",
+  "supportsTools": true,
+  "recommendedContext": 32768,
+  "memoryAtTestedContextBytes": null,
+  "testedContext": null,
+  "testResult": null,
+  "notes": "Second abliterated Qwen3.5 9B option. Memory and coding tasks not yet measured."
+}

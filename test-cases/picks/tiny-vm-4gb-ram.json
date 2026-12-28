@@ -1,0 +1,14 @@
+{
+  "computerId": "tiny-vm-4gb-ram",
+  "targetContext": 32768,
+  "expectedBestModelId": null,
+  "expectedRatings": {
+    "huihui-qwen3.5-9b-abliterated-q4-k-m": "too-big",
+    "lukey03-qwen3.5-9b-abliterated-q4-k-m": "too-big",
+    "mradermacher-qwen3.5-9b-abliterated-q4-k-m": "too-big",
+    "heretic-v2-qwen3.5-9b-q4-k-m": "too-big",
+    "hauhaucs-qwen3.5-9b-uncensored-q4-k-m": "too-big",
+    "unsloth-qwen3.5-9b-q4-k-m": "too-big",
+    "huihui-qwen3.5-4b-abliterated-q4-k-m": "too-big"
+  }
+}
