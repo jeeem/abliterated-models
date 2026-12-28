@@ -2,6 +2,7 @@
 
 ## 0.8.3 - 2026-12-28
 
+- Added `.github/workflows/publish.yml` so a `vX.Y.Z` tag runs verify, packages one dependency-free `.vsix`, publishes to the Visual Studio Marketplace with GitHub OIDC trusted publishing, creates a GitHub Release with CHANGELOG notes, and optionally publishes the same `.vsix` to Open VSX when the `OVSX_PUBLISH_ENABLED` repository variable is `true`.
 - Rewrote the Marketplace description to lead with 1-click local abliterated coding models and zero-login codebase chat, and to state that it works with or without GitHub Copilot.
 - Expanded `keywords` to 20 search terms and added `galleryBanner`, `homepage`, `bugs`, and `qna` metadata.
 - Updated walkthrough step 3 so it points to **Open Chat** and the built-in Abliterated Chat, which needs no GitHub or Copilot login.

@@ -1,0 +1,163 @@
+name: Publish
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+# Least privilege by default; each job grants only what it needs.
+# No GitHub environment is required (Trusted Publishing policies leave Environment empty).
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.meta.outputs.version }}
+      vsix_name: ${{ steps.meta.outputs.vsix_name }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Verify tag matches package.json
+        id: meta
+        run: |
+          set -euo pipefail
+          TAG="${GITHUB_REF_NAME}"
+          VERSION="${TAG#v}"
+          if [[ "$TAG" != v* ]] || [[ "$VERSION" == "$TAG" ]] || [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Tag must look like vX.Y.Z (got: $TAG)"
+            exit 1
+          fi
+          PKG_VERSION="$(node -p "require('./package.json').version")"
+          if [[ "$VERSION" != "$PKG_VERSION" ]]; then
+            echo "Tag $TAG does not match package.json version $PKG_VERSION"
+            exit 1
+          fi
+          PUBLISHER="$(node -p "require('./package.json').publisher")"
+          NAME="$(node -p "require('./package.json').name")"
+          VSIX_NAME="${PUBLISHER}.${NAME}-${VERSION}.vsix"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "vsix_name=${VSIX_NAME}" >> "$GITHUB_OUTPUT"
+          echo "Validated tag $TAG against package.json version $PKG_VERSION"
+
+      - run: npm run verify
+
+      - name: Package VSIX (no runtime dependencies)
+        run: |
+          set -euo pipefail
+          npx --yes @vscode/vsce@4.1.1 package --no-dependencies --out "${{ steps.meta.outputs.vsix_name }}"
+          test -f "${{ steps.meta.outputs.vsix_name }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-vsix
+          path: ${{ steps.meta.outputs.vsix_name }}
+          if-no-files-found: error
+          retention-days: 14
+
+  marketplace:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension-vsix
+          path: .
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publish to Visual Studio Marketplace (OIDC)
+        run: |
+          set -euo pipefail
+          npx --yes @vscode/vsce@4.1.1 publish --oidc --skip-duplicate --packagePath "${{ needs.verify.outputs.vsix_name }}"
+
+  github-release:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension-vsix
+          path: .
+
+      - name: Extract CHANGELOG notes for this version
+        env:
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("node:fs");
+          const version = process.env.VERSION;
+          const changelog = fs.readFileSync("CHANGELOG.md", "utf8");
+          const escaped = version.replace(/\./g, "\\.");
+          // Do not use the multiline $ anchor: a blank line after the heading would truncate notes.
+          const match = changelog.match(
+            new RegExp(`(?:^|\\n)(##\\s+${escaped}(?:[^\\n]*)\\n[\\s\\S]*?)(?=\\n##\\s+|$)`)
+          );
+          if (!match) {
+            console.error(`No CHANGELOG.md section found for version ${version}`);
+            process.exit(1);
+          }
+          const body = match[1].trim() + "\n";
+          fs.writeFileSync("release-notes.md", body);
+          console.log(`Wrote release notes for ${version} (${body.length} bytes)`);
+          NODE
+
+      - name: Create or update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.verify.outputs.version }}
+          VSIX: ${{ needs.verify.outputs.vsix_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; refreshing notes and VSIX asset."
+            gh release edit "$TAG" --notes-file release-notes.md --title "v${VERSION}"
+            gh release upload "$TAG" "$VSIX" --clobber
+          else
+            gh release create "$TAG" "$VSIX" \
+              --title "v${VERSION}" \
+              --notes-file release-notes.md \
+              --verify-tag
+          fi
+
+  open-vsx:
+    needs: verify
+    if: ${{ vars.OVSX_PUBLISH_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension-vsix
+          path: .
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Publish to Open VSX (trusted publishing)
+        run: |
+          set -euo pipefail
+          npx --yes ovsx@1.5.0 publish "${{ needs.verify.outputs.vsix_name }}" --trusted-publishing --skip-duplicate
