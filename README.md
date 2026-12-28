@@ -28,8 +28,8 @@ Power tools (diagnostics, memory monitor, hardware simulator, model comparison, 
 
 ## Problems this solves out of the box
 
-- `System message must be at the beginning.` Setup checks the model's chat template for this guard and applies a patched template when Ollama accepts template overrides. When Ollama rejects the override, setup still creates the 32K copy and flags the model in Diagnostics. See [docs/common-errors.md](docs/common-errors.md).
-- `exceeds the available context size (4096 tokens)` Ollama often defaults to a 4,096 token context. Setup creates a copy with `num_ctx: 32768`, or 16K or 8K in Auto mode when memory is tight.
+- `System message must be at the beginning.` Setup checks the model's chat template for this guard and applies a patched template when Ollama accepts template overrides. When Ollama rejects the override, setup still creates the 32K copy and flags the model in Diagnostics. See [docs/common-errors.md](docs/common-errors.md#system-message-must-be-at-the-beginning).
+- `exceeds the available context size (4096 tokens)` Ollama often defaults to a 4,096 token context. Setup creates a copy with `num_ctx: 32768`, or 16K or 8K in Auto mode when memory is tight. See [docs/common-errors.md](docs/common-errors.md#exceeds-the-available-context-size-4096-tokens).
 - Using local Ollama models in VS Code without signing into GitHub or Copilot. Abliterated Chat connects straight to `http://127.0.0.1:11434` and never asks for an account.
 - Picking an abliterated coding model that fits your exact RAM or VRAM at 32K context. The sidebar compares your usable memory and free disk against each catalog model before you download anything.
 
@@ -80,7 +80,7 @@ Abliterated models refuse fewer requests than standard models. Review generated 
 
 ## Troubleshooting
 
-See [docs/common-errors.md](docs/common-errors.md) for exact error strings such as `System message must be at the beginning.`, `does not support tools`, and `exceeds the available context size (4096 tokens)`.
+See [docs/common-errors.md](docs/common-errors.md) for exact error strings such as [`System message must be at the beginning.`](docs/common-errors.md#system-message-must-be-at-the-beginning), [`does not support tools`](docs/common-errors.md#does-not-support-tools), [`exceeds the available context size (4096 tokens)`](docs/common-errors.md#exceeds-the-available-context-size-4096-tokens), [`500 Internal Server Error: unable to load model`](docs/common-errors.md#500-internal-server-error-unable-to-load-model), and [`MODEL_NO_TOOLS_USED`](docs/common-errors.md#model_no_tools_used).
 
 ## Development
 
