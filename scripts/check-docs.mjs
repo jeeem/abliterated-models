@@ -18,6 +18,7 @@ const mdFiles = [
   "docs/common-errors.md",
   "docs/how-it-works.md",
   "docs/launch-metadata.md",
+  "docs/review.md",
   "docs/settings.md",
   "docs/feature-ideas-50.md",
   "docs/feature-ideas-round-2.md",

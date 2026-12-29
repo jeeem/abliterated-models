@@ -1,0 +1,5 @@
+# Default owner for review. Catalog, source, and workflows always need maintainer review.
+* @jeeem
+catalog/ @jeeem
+src/ @jeeem
+.github/ @jeeem
