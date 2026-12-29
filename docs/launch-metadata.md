@@ -1,6 +1,6 @@
 # Launch metadata
 
-Draft metadata for the public `jeeem/abliterated-models` repository. Nothing here has been published.
+Metadata for the public `jeeem/abliterated-models` repository.
 
 ## GitHub repo description
 

@@ -50,6 +50,6 @@ body:
     id: measurements
     attributes:
       label: Measurements (optional)
-      description: If you tested it in Ollama at 32K context, paste the /api/ps size and tool-call check results. Otherwise leave blank.
+      description: If you tested it in Ollama at 32K context, paste the /api/ps size and tool-call check results. Otherwise leave blank. Also update docs/catalog.md. Do not add the catalog table to the README.
     validations:
       required: false

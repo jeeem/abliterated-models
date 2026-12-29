@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a problem with hardware detection, install, context setup, or checks
+about: Report a problem with 1-click setup, hardware detection, chat, or checks
 labels: bug
 ---
 
@@ -8,9 +8,11 @@ labels: bug
 
 - OS:
 - VS Code version:
-- Ollama version:
+- Extension version:
+- Was Ollama already installed?
+- Was Ollama already running?
 - Model name:
 
 ## What happened
 
-Describe what you clicked and what went wrong.
+Describe what you clicked and what went wrong. Do not paste secrets, tokens, or private code.

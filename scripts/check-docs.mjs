@@ -10,6 +10,8 @@ const mdFiles = [
   "README.md",
   "CONTRIBUTING.md",
   "SECURITY.md",
+  ".github/PULL_REQUEST_TEMPLATE.md",
+  ".github/ISSUE_TEMPLATE/bug-report.md",
   "CHANGELOG.md",
   "docs/architecture.md",
   "docs/catalog.md",

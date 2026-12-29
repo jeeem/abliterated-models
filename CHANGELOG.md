@@ -7,6 +7,7 @@
 - Kept a custom non-local `ollamaBaseUrl` unchanged. The extension does not install a second local runtime in that case.
 - Showed the recommended model and 1-click button even when the local runtime is not running yet.
 - Shortened `README.md` to install, click, and start coding. Moved how-it-works, catalog, and settings details into `docs/how-it-works.md`, `docs/catalog.md`, and `docs/settings.md`.
+- Updated contributor docs, issue forms, and the pull request template so new work keeps the README short and points catalog changes at `docs/catalog.md`.
 
 ## 0.8.3 - 2026-12-28
 
