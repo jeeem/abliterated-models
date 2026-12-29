@@ -20,6 +20,8 @@ const ALLOWED_URLS = [
   "http://host.docker.internal:11434",
   "https://ollama.com",
   "https://huggingface.co/",
+  "https://github.com/ollama/ollama",
+  "https://marketplace.visualstudio.com/",
   "github.com/ollama/ollama-vscode",
 ];
 

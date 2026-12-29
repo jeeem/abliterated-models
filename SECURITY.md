@@ -2,7 +2,7 @@
 
 ## Local execution
 
-This extension only talks to your local Ollama server (default `http://127.0.0.1:11434`). It does not send your code, hardware details, or chat prompts to any remote server.
+This extension talks to your local Ollama server (default `http://127.0.0.1:11434`). On a fresh machine, 1-click setup may download official Ollama from GitHub releases and the chosen model through that local server. Downloads are limited to official HTTPS hosts and checked against the published SHA-256 list. It does not send your code, hardware details, or chat prompts to any remote server.
 
 ## Model deletion protection
 

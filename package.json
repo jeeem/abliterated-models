@@ -1,8 +1,8 @@
 {
   "name": "abliterated-models",
   "displayName": "Abliterated Models for VS Code",
-  "description": "1-click local abliterated coding models and zero-login codebase chat in VS Code with Ollama. Auto-fit to your RAM and GPU, 32K context. Works with or without GitHub Copilot.",
-  "version": "0.8.3",
+  "description": "1-click local abliterated coding models and zero-login codebase chat in VS Code. Auto-fit to your RAM and GPU, 32K context. Sets up the local runtime if needed.",
+  "version": "0.9.0",
   "publisher": "jeeem",
   "license": "MIT",
   "repository": {
@@ -73,7 +73,7 @@
       {
         "id": "abliteratedModels.getStarted",
         "title": "Set up local abliterated coding models",
-        "description": "Pick, install, configure context, and verify a local coding model in VS Code.",
+        "description": "Install, start coding. The extension sets up the local runtime if needed.",
         "steps": [
           {
             "id": "checkHardware",
@@ -86,7 +86,7 @@
           {
             "id": "oneClickSetup",
             "title": "Run 1-Click Install & Set Up",
-            "description": "Download the model, configure 32K context, auto-patch the late system message template bug, and verify tool calls.",
+            "description": "Set up the local runtime if needed, download the model, configure 32K context, and verify tool calls.",
             "completionEvents": [
               "onCommand:abliteratedModels.quickSetup"
             ]

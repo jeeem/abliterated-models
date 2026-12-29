@@ -12,10 +12,10 @@ export function getRecoveryHint(code: string, detail: string = ""): RecoveryHint
 
   if (code === "UNREACHABLE") {
     return {
-      title: "Ollama is not reachable",
-      explanation: "Start the Ollama app or run 'ollama serve', then click Retry.",
-      action: "open-ollama",
-      actionLabel: "Open ollama.com",
+      title: "Local runtime is not ready",
+      explanation: "Retry 1-Click Install & Start. The extension will start or install Ollama if needed.",
+      action: "retry",
+      actionLabel: "Retry",
     };
   }
 

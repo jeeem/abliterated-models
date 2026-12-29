@@ -96,7 +96,7 @@ describe("v0.2 core features", () => {
   });
 
   it("returns actionable recovery hints for common errors", () => {
-    assert.equal(getRecoveryHint("UNREACHABLE").action, "open-ollama");
+    assert.equal(getRecoveryHint("UNREACHABLE").action, "retry");
     assert.equal(getRecoveryHint("DISK_FULL").action, "retry");
     assert.equal(getRecoveryHint("HTTP_ERROR", "redirect target not allowed").action, "copy-cli");
     assert.equal(getRecoveryHint("HTTP_ERROR", "unable to load model: out of memory").action, "downgrade-context");

@@ -32,3 +32,4 @@ You can scaffold both files with `npm run new-computer`.
 - Keep `src/core/` free of `vscode` imports so all fit and pick logic stays fast and testable in plain Node.js.
 - Avoid extra runtime npm dependencies. Prefer Node built-ins.
 - Keep docs plain and direct, with no em dashes and no emojis.
+- Keep `README.md` short: install, click, start coding. Put catalog tables, settings, and error details in `docs/`.

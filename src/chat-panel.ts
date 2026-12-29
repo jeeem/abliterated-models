@@ -11,6 +11,7 @@ import {
 import { renderSafeMarkdown } from "./core/chat-markdown";
 import { WorkspaceFileWriter } from "./core/workspace-tools";
 import { OllamaClient } from "./ollama";
+import { ensureOllamaReady } from "./ollama-runtime";
 
 export interface ChatPanelDeps {
   extensionUri: vscode.Uri;
@@ -19,6 +20,7 @@ export interface ChatPanelDeps {
   getActiveModel: () => string | undefined;
   setActiveModel: (modelName: string) => Promise<void>;
   getPreferFastMode: () => boolean;
+  getRuntimeDir: () => string;
 }
 
 interface IncomingWebviewMessage {
@@ -153,6 +155,20 @@ export class AbliteratedChatPanel {
     const explicit = this.deps.getActiveModel();
     const client = this.deps.getClient();
     try {
+      const runtime = await ensureOllamaReady({
+        baseUrl: client.baseUrl,
+        runtimeDir: this.deps.getRuntimeDir(),
+        allowInstall: false,
+        waitMs: 8000,
+      });
+      if (!runtime.ok) {
+        this.resolvedModel = explicit ?? null;
+        return {
+          model: explicit ?? null,
+          ollamaRunning: false,
+          note: "Local runtime is not ready. Use 1-Click Install & Start in the Abliterated Models sidebar.",
+        };
+      }
       const tags = await client.listTags();
       if (tags.length === 0) {
         this.resolvedModel = null;
@@ -181,7 +197,7 @@ export class AbliteratedChatPanel {
       return {
         model: explicit ?? null,
         ollamaRunning: false,
-        note: "Ollama is not running. Start Ollama to chat with your codebase.",
+        note: "Local runtime is not ready. Use 1-Click Install & Start in the Abliterated Models sidebar.",
       };
     }
   }

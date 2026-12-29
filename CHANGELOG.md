@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 - 2026-12-29
+
+- Made **1-Click Install & Start** work on a fresh machine: use Ollama if it is already running, start it if it is installed, or install the official Ollama release after one confirmation if it is missing.
+- Verified Ollama downloads against the official GitHub `sha256sum.txt` file and refused non-HTTPS or non-GitHub download hosts.
+- Kept a custom non-local `ollamaBaseUrl` unchanged. The extension does not install a second local runtime in that case.
+- Showed the recommended model and 1-click button even when the local runtime is not running yet.
+- Shortened `README.md` to install, click, and start coding. Moved how-it-works, catalog, and settings details into `docs/how-it-works.md`, `docs/catalog.md`, and `docs/settings.md`.
+
 ## 0.8.3 - 2026-12-28
 
 - Added `.github/workflows/publish.yml` so a `vX.Y.Z` tag runs verify, packages one dependency-free `.vsix`, publishes to the Visual Studio Marketplace with GitHub OIDC trusted publishing, creates a GitHub Release with CHANGELOG notes, and optionally publishes the same `.vsix` to Open VSX when the `OVSX_PUBLISH_ENABLED` repository variable is `true`.

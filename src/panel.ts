@@ -53,6 +53,7 @@ import { recommendContextForWorkspace } from "./core/workspace-context";
 import { detectSystemInfo } from "./detect";
 import { runSetupDiagnostics, SetupDiagnostics } from "./diagnostics";
 import { OllamaClient, OllamaError, PullProgress } from "./ollama";
+import { confirmInstallPrompt, ensureOllamaReady } from "./ollama-runtime";
 
 export interface PanelCallbacks {
   extensionVersion: string;
@@ -63,6 +64,7 @@ export interface PanelCallbacks {
   setActiveModel: (modelName: string) => Promise<void>;
   getPreferFastMode: () => boolean;
   getShowAdvancedTools: () => boolean;
+  getRuntimeDir: () => string;
 }
 
 interface ModelViewState {
@@ -107,6 +109,7 @@ export class AbliteratedModelsViewProvider implements vscode.WebviewViewProvider
   private consecutiveOllamaFailures = 0;
   private pollTimer: ReturnType<typeof setTimeout> | null = null;
   private lastShowAdvancedTools = false;
+  private triedAutoStart = false;
 
   constructor(
     private readonly extensionUri: vscode.Uri,
@@ -331,7 +334,21 @@ export class AbliteratedModelsViewProvider implements vscode.WebviewViewProvider
     this.lastMachine = machine;
 
     const ollamaExtInstalled = Boolean(vscode.extensions.getExtension("Ollama.ollama"));
-    const diag = await runSetupDiagnostics(this.getClient(), ollamaExtInstalled);
+    let diag = await runSetupDiagnostics(this.getClient(), ollamaExtInstalled);
+
+    if (!diag.ollamaRunning && !this.triedAutoStart) {
+      this.triedAutoStart = true;
+      const started = await ensureOllamaReady({
+        baseUrl: this.getClient().baseUrl,
+        runtimeDir: this.callbacks.getRuntimeDir(),
+        allowInstall: false,
+        waitMs: 8000,
+      });
+      if (started.ok) {
+        diag = await runSetupDiagnostics(this.getClient(), ollamaExtInstalled);
+      }
+    }
+
     this.lastDiagnostics = diag;
 
     if (!diag.ollamaRunning) {
@@ -339,6 +356,7 @@ export class AbliteratedModelsViewProvider implements vscode.WebviewViewProvider
       this.scheduleOfflinePoll();
     } else {
       this.consecutiveOllamaFailures = 0;
+      this.triedAutoStart = false;
       if (this.pollTimer) {
         clearTimeout(this.pollTimer);
         this.pollTimer = null;
@@ -606,6 +624,29 @@ export class AbliteratedModelsViewProvider implements vscode.WebviewViewProvider
     };
 
     try {
+      postProgress({ status: "Preparing local runtime...", label: "Preparing local runtime..." });
+      const runtime = await ensureOllamaReady({
+        baseUrl: this.getClient().baseUrl,
+        runtimeDir: this.callbacks.getRuntimeDir(),
+        allowInstall: true,
+        signal: controller.signal,
+        confirmInstall: async () => {
+          const choice = await vscode.window.showInformationMessage(
+            confirmInstallPrompt(),
+            { modal: true },
+            "Install and continue"
+          );
+          return choice === "Install and continue";
+        },
+        onProgress: (progress) => postProgress(progress),
+      });
+      if (!runtime.ok) {
+        throw new OllamaError(
+          runtime.action === "cancelled" ? "ABORTED" : "UNREACHABLE",
+          runtime.error ?? "Could not start the local runtime."
+        );
+      }
+
       const client = this.getClient();
       const tags = await client.listTags();
       const existingNames = new Set(tags.map((t) => t.name));
@@ -692,6 +733,22 @@ export class AbliteratedModelsViewProvider implements vscode.WebviewViewProvider
     const model = this.findModel(modelId);
     if (!model) return;
     try {
+      const runtime = await ensureOllamaReady({
+        baseUrl: this.getClient().baseUrl,
+        runtimeDir: this.callbacks.getRuntimeDir(),
+        allowInstall: true,
+        confirmInstall: async () => {
+          const choice = await vscode.window.showInformationMessage(
+            confirmInstallPrompt(),
+            { modal: true },
+            "Install and continue"
+          );
+          return choice === "Install and continue";
+        },
+      });
+      if (!runtime.ok) {
+        throw new Error(runtime.error ?? "Could not start the local runtime.");
+      }
       const client = this.getClient();
       const tags = await client.listTags();
       const existingNames = new Set(tags.map((t) => t.name));
@@ -1195,15 +1252,6 @@ export class AbliteratedModelsViewProvider implements vscode.WebviewViewProvider
 </head>
 <body>
   <main role="main" aria-label="Abliterated Models">
-    <section id="ollamaBanner" class="hero" role="alert" style="display:none;">
-      <div class="hero-title">Ollama is not running</div>
-      <div class="hero-status">Start Ollama on your computer to chat with local models.</div>
-      <button class="primary" id="bannerRefreshBtn" aria-label="Retry connecting to Ollama">Retry</button>
-      <div class="quiet-footer" style="margin-top:8px;">
-        <button class="link-btn" id="ollamaSiteBtn" aria-label="Install Ollama from ollama.com">Install Ollama</button>
-      </div>
-    </section>
-
     <section id="heroCard" class="hero" role="region" aria-label="Active model">
       <div id="heroContent" aria-live="polite">
         <div class="hero-status">Checking your setup...</div>
@@ -1240,8 +1288,6 @@ ${advancedHtml}
       if (el) el[event] = fn;
     }
 
-    bind("bannerRefreshBtn", "onclick", () => vscode.postMessage({ type: "refresh" }));
-    bind("ollamaSiteBtn", "onclick", () => vscode.postMessage({ type: "openOllamaSite" }));
     bind("installOllamaExtBtn", "onclick", () => vscode.postMessage({ type: "installOllamaExtension" }));
     bind("openSettingsBtn", "onclick", () => vscode.postMessage({ type: "openSettings" }));
     bind("togglePickerBtn", "onclick", () => {
@@ -1314,15 +1360,12 @@ ${advancedHtml}
       const hero = document.getElementById("heroContent");
       if (!heroCard || !hero || !currentState) return;
 
-      if (!currentState.diagnostics.ollamaRunning) {
-        heroCard.style.display = "none";
-        return;
-      }
       heroCard.style.display = "block";
 
       const rec = currentState.recommended;
       const status = currentState.heroStatus;
       const device = currentState.shortMachineLabel || "this machine";
+      const runtimeReady = Boolean(currentState.diagnostics.ollamaRunning);
 
       if (!rec || status === "no-fit") {
         hero.innerHTML =
@@ -1333,7 +1376,9 @@ ${advancedHtml}
 
       const p = progressMap[rec.id];
       let statusLine = "Best fit for " + device + ", " + rec.downloadSizeLabel;
-      if (status === "ready") {
+      if (!runtimeReady) {
+        statusLine = "Best fit for " + device + ". One click sets up the local runtime and model.";
+      } else if (status === "ready") {
         statusLine = "Ready on " + device;
       } else if (status === "needs-context") {
         statusLine = "Downloaded on " + device + ". Finish quick setup to start.";
@@ -1375,13 +1420,13 @@ ${advancedHtml}
           }
         };
         actions.appendChild(fixBtn);
-      } else if (status === "ready") {
+      } else if (runtimeReady && status === "ready") {
         const chatBtn = document.createElement("button");
         chatBtn.className = "primary";
         chatBtn.textContent = "Open Chat";
         chatBtn.onclick = () => vscode.postMessage({ type: "openChat" });
         actions.appendChild(chatBtn);
-      } else if (status === "needs-context") {
+      } else if (runtimeReady && status === "needs-context") {
         const finishBtn = document.createElement("button");
         finishBtn.className = "primary";
         finishBtn.textContent = "Finish Setup (Instant)";
@@ -1435,7 +1480,7 @@ ${advancedHtml}
           '<div class="row"></div>';
 
         const row = card.querySelector(".row");
-        if (row && currentState.diagnostics.ollamaRunning) {
+        if (row) {
           if (m.contextReady) {
             const btn = document.createElement("button");
             btn.textContent = m.isActive ? "Open Chat" : "Use Model";
@@ -1563,8 +1608,6 @@ ${advancedHtml}
     function renderAll() {
       if (!currentState) return;
       const d = currentState.diagnostics;
-      const ollamaBanner = document.getElementById("ollamaBanner");
-      if (ollamaBanner) ollamaBanner.style.display = d.ollamaRunning ? "none" : "block";
       const ctxSel = document.getElementById("contextSelect");
       if (ctxSel) ctxSel.value = currentState.contextChoice;
       const fastChk = document.getElementById("fastModeCheck");

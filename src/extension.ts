@@ -85,6 +85,7 @@ export function activate(context: vscode.ExtensionContext): void {
       setActiveModel,
       getPreferFastMode,
       getShowAdvancedTools,
+      getRuntimeDir: () => path.join(context.globalStorageUri.fsPath, "ollama-runtime"),
     }
   );
 
@@ -239,6 +240,7 @@ export function activate(context: vscode.ExtensionContext): void {
         getActiveModel: () => context.globalState.get<string>(ACTIVE_MODEL_KEY),
         setActiveModel,
         getPreferFastMode,
+        getRuntimeDir: () => path.join(context.globalStorageUri.fsPath, "ollama-runtime"),
       });
     }),
     vscode.commands.registerCommand("abliteratedModels.openVscodeChat", async () => {

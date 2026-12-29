@@ -4,7 +4,7 @@ Draft metadata for the public `jeeem/abliterated-models` repository. Nothing her
 
 ## GitHub repo description
 
-1-click local abliterated coding models and zero-login codebase chat in VS Code with Ollama. Works with or without GitHub Copilot.
+1-click local abliterated coding models and zero-login codebase chat in VS Code. Works with or without GitHub Copilot.
 
 ## GitHub repo topics (20)
 
@@ -91,14 +91,14 @@ Add a unit test that checks all `contextAlias` values in `catalog/models/` are u
 
 Labels: good first issue, tests
 
-### 11. Add a test that README catalog table rows match catalog/models
+### 11. Add a test that docs/catalog.md table rows match catalog/models
 
-Add a unit test that reads `README.md` and checks every model name in `catalog/models/` appears in the catalog table, so the table stays in sync.
+Add a unit test that reads `docs/catalog.md` and checks every model name in `catalog/models/` appears in the catalog table, so the table stays in sync. Do not put the catalog table back in the README.
 
 Labels: good first issue, tests, documentation
 
-### 12. Link common error strings from the README to docs/common-errors.md anchors
+### 12. Keep docs/common-errors.md anchors stable
 
-Check that each error heading in `docs/common-errors.md` has a working anchor and link the matching README lines to those anchors.
+Check that each error heading in `docs/common-errors.md` has a working GitHub anchor, and that `docs/how-it-works.md` links to those anchors. Keep the README free of the long error list.
 
 Labels: good first issue, documentation
