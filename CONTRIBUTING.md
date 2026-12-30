@@ -14,11 +14,14 @@ npm run verify
 ## Pick up work
 
 1. Open an [open issue](https://github.com/jeeem/abliterated-models/issues).
-2. Comment that you want to work on it.
-3. Open one pull request for that issue.
+2. Comment that you want to work on it. Wait until a maintainer assigns it, or until nobody else has claimed it.
+3. Work on one issue at a time. Open one pull request for that issue.
 4. Keep `README.md` short. Put catalog tables, settings, and error details in `docs/`.
+5. If you have not opened a pull request after 5 days, comment or the issue may be given to someone else.
 
-Good first issues are labeled `good first issue`.
+Do not open several pull requests on the same day. Do not claim a pile of issues.
+
+Good first issues are labeled `good first issue`. The review bar is in [docs/review.md](docs/review.md).
 
 ## Add a computer profile
 
@@ -44,6 +47,7 @@ You can scaffold both files with `npm run new-computer`.
 - `docs/settings.md`: extension settings.
 - `docs/common-errors.md`: exact error strings and what the extension does.
 - `docs/architecture.md`: code layout.
+- `docs/review.md`: merge and claim rules.
 
 ## Coding rules
 
