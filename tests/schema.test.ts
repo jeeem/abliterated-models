@@ -10,6 +10,7 @@ import {
   validateModelEntry,
   validatePickTestCase,
 } from "../src/core/schema";
+import { sanitizeOllamaTag } from "../src/core/tag-sanitize";
 
 const repoRoot = path.resolve(__dirname, "..", "..");
 const modelsDir = path.join(repoRoot, "catalog", "models");
@@ -26,6 +27,20 @@ describe("catalog and test-case schemas", () => {
     for (const model of models) {
       assert.equal(ids.has(model.id), false, `Duplicate model id: ${model.id}`);
       ids.add(model.id);
+    }
+  });
+
+  it("gives every catalog model a unique, tag-safe contextAlias", () => {
+    const seen = new Map<string, string>();
+    for (const { id, contextAlias } of loadCatalogFromDir(modelsDir)) {
+      const checked = sanitizeOllamaTag(contextAlias);
+      assert.equal(checked.valid, true, `${id}: "${contextAlias}": ${checked.reason}`);
+      assert.equal(checked.sanitized, contextAlias, `${id}: contextAlias has spaces around it`);
+
+      // Ollama reads a name without a tag as `:latest`.
+      const name = contextAlias.replace(/:latest$/, "");
+      assert.equal(seen.has(name), false, `${id} and ${seen.get(name)} share contextAlias "${name}"`);
+      seen.set(name, id);
     }
   });
 
