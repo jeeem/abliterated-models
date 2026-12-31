@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1 - 2026-12-30
+
+- Fixed Abliterated Chat failing with `Invalid array length` when rendering streamed replies.
+- Rewrote inline markdown rendering so long replies with many code spans no longer freeze the extension host.
+- Made chat rendering fall back to plain text if markdown conversion fails, and accepted non-string Ollama content chunks.
+
 ## 0.9.0 - 2026-12-29
 
 - Made **1-Click Install & Start** work on a fresh machine: use Ollama if it is already running, start it if it is installed, or install the official Ollama release after one confirmation if it is missing.

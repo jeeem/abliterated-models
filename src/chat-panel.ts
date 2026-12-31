@@ -347,10 +347,19 @@ export class AbliteratedChatPanel {
       const now = Date.now();
       if (!force && now - lastRenderAt < 65) return;
       lastRenderAt = now;
+      let html = "";
+      try {
+        html = renderSafeMarkdown(streamedText);
+      } catch {
+        html = `<pre class="assistant-fallback">${streamedText
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")}</pre>`;
+      }
       void this.panel.webview.postMessage({
         type: "assistantHtml",
         messageId,
-        html: renderSafeMarkdown(streamedText),
+        html,
       });
     };
 

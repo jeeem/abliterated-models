@@ -68,7 +68,7 @@ export interface ChatRunResult {
 interface StreamChunk {
   message?: {
     role?: string;
-    content?: string;
+    content?: unknown;
     thinking?: string;
     tool_calls?: ChatToolCall[];
   };
@@ -107,6 +107,23 @@ export function buildCodingSystemPrompt(
   }
 
   return lines.join("\n\n");
+}
+
+function stringifyStreamContent(raw: unknown): string {
+  if (typeof raw === "string") return raw;
+  if (raw == null) return "";
+  if (Array.isArray(raw)) {
+    return raw
+      .map((part) => {
+        if (typeof part === "string") return part;
+        if (part && typeof part === "object" && "text" in part && typeof (part as { text?: unknown }).text === "string") {
+          return (part as { text: string }).text;
+        }
+        return "";
+      })
+      .join("");
+  }
+  return "";
 }
 
 function normalizeArgs(raw: Record<string, unknown> | string | undefined): Record<string, unknown> {
@@ -161,7 +178,7 @@ async function streamOneChatTurn(
   if (!response.body) {
     const text = await response.text();
     const parsed = JSON.parse(text) as StreamChunk;
-    const content = parsed.message?.content ?? "";
+    const content = stringifyStreamContent(parsed.message?.content);
     if (content && onToken) onToken(content);
     return { content, toolCalls: parsed.message?.tool_calls ?? [], aborted: false };
   }
@@ -205,9 +222,10 @@ async function streamOneChatTurn(
           if (msg.thinking && onThinkingToken) {
             onThinkingToken(msg.thinking);
           }
-          if (msg.content) {
-            content += msg.content;
-            if (onToken) onToken(msg.content);
+          const piece = stringifyStreamContent(msg.content);
+          if (piece) {
+            content += piece;
+            if (onToken) onToken(piece);
           }
           if (Array.isArray(msg.tool_calls) && msg.tool_calls.length > 0) {
             for (const tc of msg.tool_calls) {
@@ -223,9 +241,10 @@ async function streamOneChatTurn(
       try {
         const chunk = JSON.parse(tail) as StreamChunk;
         if (chunk.error) throw new Error(`Ollama error: ${chunk.error}`);
-        if (chunk.message?.content) {
-          content += chunk.message.content;
-          if (onToken) onToken(chunk.message.content);
+        const tailPiece = stringifyStreamContent(chunk.message?.content);
+        if (tailPiece) {
+          content += tailPiece;
+          if (onToken) onToken(tailPiece);
         }
         if (Array.isArray(chunk.message?.tool_calls)) {
           for (const tc of chunk.message.tool_calls) {

@@ -335,6 +335,26 @@ describe("XSS-safe chat markdown and chat-panel CSS hygiene", () => {
     assert.equal(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(chatPanelSrc), false, "No emojis allowed in UI");
   });
 
+  it("renders many inline code spans quickly and never throws on pathological markdown", () => {
+    const dense = ("Use `code` and **bold** text. ").repeat(4000);
+    const started = Date.now();
+    const html = renderSafeMarkdown(dense);
+    const elapsed = Date.now() - started;
+    assert.ok(html.includes('<code class="inline-code">code</code>'));
+    assert.ok(elapsed < 1000, `Expected dense markdown to render in under 1s, took ${elapsed}ms`);
+
+    const weirdInputs = [
+      "###",
+      "```bash\nunclosed fence",
+      "`".repeat(5000),
+      "\n".repeat(5000),
+      "\u0000CODE0\u0000 and `tick`",
+    ];
+    for (const input of weirdInputs) {
+      assert.doesNotThrow(() => renderSafeMarkdown(input));
+    }
+  });
+
   it("keeps all new src/core chat modules free of vscode imports", () => {
     for (const file of ["workspace-tools.ts", "chat-engine.ts", "chat-markdown.ts"]) {
       const content = fs.readFileSync(path.join(repoRoot, "src", "core", file), "utf8");

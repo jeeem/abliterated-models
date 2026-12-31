@@ -2,7 +2,7 @@
   "name": "abliterated-models",
   "displayName": "Abliterated Models for VS Code",
   "description": "1-click local abliterated coding models and zero-login codebase chat in VS Code. Auto-fit to your RAM and GPU, 32K context. Sets up the local runtime if needed.",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "publisher": "jeeem",
   "license": "MIT",
   "repository": {
